@@ -5,10 +5,8 @@ export default {
     extend: {
       fontFamily: {
         Lato: "Lato, sans-serif",
-      }
+      },
     },
-
   },
   plugins: [],
-}
-
+};

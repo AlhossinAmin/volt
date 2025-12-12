@@ -1,7 +1,5 @@
 # volt - Technical Task
 
-
-
 ## Setup
 
 Make sure to install dependencies:
@@ -37,4 +35,3 @@ yarn dev
 # bun
 bun run dev
 ```
-

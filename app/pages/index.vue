@@ -1,13 +1,9 @@
-<script setup lang="ts">
-</script>
-
-
-
+<script setup lang="ts"></script>
 
 <template>
-    <div class="overflow-hidden">
-        <ProductsList />
-        <BreadCrumb />
-        <Products />
-    </div>
+  <div class="overflow-hidden">
+    <ProductsList />
+    <BreadCrumb />
+    <Products />
+  </div>
 </template>
