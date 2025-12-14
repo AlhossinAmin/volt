@@ -32,8 +32,13 @@ const apiUrl = computed(() => {
 
 const { data } = useFetch<ProductsResponse>(apiUrl);
 
-const handleCategoriesChanged = (categoryIds: string[]) => {
-  selectedCategoryIds.value = categoryIds;
+const handleCategoriesChanged = (categoryIds: string, isAdd: boolean) => {
+  if (isAdd) {
+    selectedCategoryIds.value.push(categoryIds);
+  } else {
+    selectedCategoryIds.value.filter((c) => c !== categoryIds);
+  }
+
   currentPage.value = 1;
   pageGroup.value = 0;
 };
@@ -45,8 +50,15 @@ const handleBrandsChanged = (brandIds: string[]) => {
   pageGroup.value = 0;
 };
 
-const handleCategoriesTitlesChanged = (categoriesTitles: string[]) => {
-  selectedCategoryTitles.value = categoriesTitles;
+const handleCategoriesTitlesChanged = (
+  categoriesTitles: string,
+  isAdd: boolean
+) => {
+  if (isAdd) {
+    selectedCategoryTitles.value.push(categoriesTitles);
+  } else {
+    selectedCategoryTitles.value.filter((c) => c !== categoriesTitles);
+  }
 };
 
 const handleBrandsTitlesChanged = (brandTitles: string[]) => {
@@ -115,6 +127,7 @@ const removeBrand = (brandTitle: string) => {
       <div class="hidden sm:flex flex-col pt-[70px]">
         <div :class="flag ? '' : 'hidden'">
           <Categories
+            :selectedCategoryIds
             @categoriesChanged="handleCategoriesChanged"
             @categoriesTitlesChanged="handleCategoriesTitlesChanged"
           />
@@ -213,6 +226,7 @@ const removeBrand = (brandTitle: string) => {
       <!-- Filters -->
       <div class="overflow-y-auto p-4" style="height: calc(100vh - 140px)">
         <Categories
+          :selectedCategoryIds
           @categoriesChanged="handleCategoriesChanged"
           @categoriesTitlesChanged="handleCategoriesTitlesChanged"
           class="border-b-2 w-full"

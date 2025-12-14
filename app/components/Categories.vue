@@ -8,40 +8,33 @@ const filteredCategories = computed(() => {
     return [];
   }
   return data.value.data.filter((category) =>
-    category.title.toLowerCase().includes(searchQuery.value.toLowerCase()),
+    category.title.toLowerCase().includes(searchQuery.value.toLowerCase())
   );
 });
 
 const { data } = useFetch<CategoriesResponse>(
-  `https://fillcart.staging.hbm.studio/api/v2/categories`,
+  `https://fillcart.staging.hbm.studio/api/v2/categories`
 );
 
-const checkedCategories = ref<{ id: string; title: string }[]>([]);
+const props = defineProps<{
+  selectedCategoryIds: string[];
+}>();
 
 const emit = defineEmits<{
-  categoriesChanged: [categoryIds: string[]];
-  categoriesTitlesChanged: [categoriesTitles: string[]];
+  categoriesChanged: [categoryIds: string, isAdd: boolean];
+  categoriesTitlesChanged: [categoriesTitles: string, isAdd: boolean];
 }>();
 
 const toggleCategory = (category: { id: string; title: string }) => {
-  const index = checkedCategories.value.findIndex((c) => c.id === category.id);
+  const index = props.selectedCategoryIds.findIndex((id) => id === category.id);
 
-  if (index === -1) {
-    checkedCategories.value.push(category);
-  } else {
-    checkedCategories.value.splice(index, 1);
-  }
-
-  emit("categoriesChanged", ids.value);
-  emit("categoriesTitlesChanged", titles.value);
+  emit("categoriesChanged", category.id, index == -1);
+  emit("categoriesTitlesChanged", category.title, index == -1);
 };
 
 const isChecked = (categoryId: string) => {
-  return checkedCategories.value.some((c) => c.id === categoryId);
+  return props.selectedCategoryIds.some((id) => id === categoryId);
 };
-
-const ids = computed(() => checkedCategories.value.map((c) => c.id));
-const titles = computed(() => checkedCategories.value.map((c) => c.title));
 
 const flag = ref(true);
 // const toggleCategories = () => {
